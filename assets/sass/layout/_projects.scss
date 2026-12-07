@@ -1,0 +1,295 @@
+///
+/// Project Gallery + Project modals (mirrors the matching section in assets/css/main.css)
+///
+
+/* Project Gallery + Project modals */
+
+	#main {
+
+		article.wide {
+			width: 56rem;
+		}
+
+		/* Gallery grid (filled in by main.js) */
+
+			.gallery-grid {
+				display: grid;
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+				gap: 2rem 1.5rem;
+				list-style: none;
+				margin: 2rem 0 1rem 0;
+				padding: 0;
+
+				li {
+					padding: 0;
+					min-width: 0;
+				}
+			}
+
+			.gallery-item {
+				display: block;
+				border-bottom: 0;
+
+				&:focus {
+					outline: none;
+
+					.gallery-thumb {
+						box-shadow: 0 0 0 2px rgba(255,255,255,0.75);
+					}
+				}
+
+				@media (hover: hover) {
+					&:hover {
+						.gallery-thumb {
+							box-shadow: 0 0 0 2px rgba(255,255,255,0.5);
+
+							img {
+								@include vendor('transform', 'scale(1.05)');
+							}
+						}
+					}
+				}
+			}
+
+			.gallery-thumb {
+				@include vendor('transition', 'box-shadow #{_duration(transition)} ease-in-out');
+				display: block;
+				position: relative;
+				width: 100%;
+				padding-top: 100%;
+				overflow: hidden;
+				background: _palette(bg-alt);
+				border-radius: _size(border-radius);
+
+				img {
+					@include vendor('transition', 'transform #{_duration(article)} ease-in-out');
+					display: block;
+					position: absolute;
+					top: 0;
+					left: 0;
+					width: 100%;
+					height: 100%;
+					object-fit: cover;
+					object-position: center;
+				}
+			}
+
+			.gallery-caption {
+				display: block;
+				margin-top: 0.6rem;
+				font-size: 0.8rem;
+				line-height: 1.4;
+				letter-spacing: 0.1rem;
+				text-align: center;
+				overflow: hidden;
+				display: -webkit-box;
+				-webkit-box-orient: vertical;
+				-webkit-line-clamp: 2;
+				overflow-wrap: break-word;
+			}
+
+		/* Project modal (hero, thumbnails and arrows are built by main.js) */
+
+			.project-photos {
+				display: none;
+			}
+
+			.project-stage {
+				margin: 0 0 0.75rem 0;
+			}
+
+			.project-hero {
+				position: relative;
+				width: 100%;
+				padding-top: 56.25%;
+				overflow: hidden;
+				background: rgba(0,0,0,0.45);
+				border-radius: _size(border-radius);
+
+				img {
+					@include vendor('transition', 'opacity #{_duration(transition)} ease-in-out');
+					display: block;
+					position: absolute;
+					top: 0;
+					left: 0;
+					width: 100%;
+					height: 100%;
+					object-fit: contain;
+
+					&.is-loading {
+						opacity: 0;
+					}
+				}
+			}
+
+			.project-thumbs {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+				list-style: none;
+				margin: 0 0 1.5rem 0;
+				padding: 0;
+
+				li {
+					padding: 0;
+				}
+
+				button {
+					@include vendor('appearance', 'none');
+					@include vendor('transition', (
+						'opacity #{_duration(transition)} ease-in-out',
+						'border-color #{_duration(transition)} ease-in-out'
+					));
+					display: block;
+					width: 4rem;
+					height: 4rem;
+					margin: 0;
+					padding: 0;
+					overflow: hidden;
+					cursor: pointer;
+					background: _palette(bg-alt);
+					border: solid 2px transparent;
+					border-radius: _size(border-radius);
+					opacity: 0.55;
+
+					img {
+						display: block;
+						width: 100%;
+						height: 100%;
+						object-fit: cover;
+					}
+
+					&:hover,
+					&:focus {
+						opacity: 1;
+						outline: none;
+					}
+
+					&:focus {
+						border-color: rgba(255,255,255,0.6);
+					}
+
+					&.active {
+						opacity: 1;
+						border-color: _palette(border);
+					}
+				}
+			}
+
+			.project-meta {
+				margin: 0 0 1.5rem 0;
+				font-size: 0.85rem;
+				letter-spacing: 0.1rem;
+				color: _palette(fg-light);
+			}
+
+			.project-description {
+				p {
+					overflow-wrap: break-word;
+
+					&:last-child {
+						margin-bottom: 1.25rem;
+					}
+				}
+			}
+
+			.project-back {
+				display: inline-block;
+				margin: 0 0 1rem 0;
+				font-size: 0.8rem;
+				letter-spacing: 0.2rem;
+				text-transform: uppercase;
+			}
+
+			/* Previous / next arrows: sit in the modal's side gutters beside the title. */
+
+			.project-nav {
+				@include vendor('transition', 'background-color #{_duration(transition)} ease-in-out');
+				display: block;
+				position: absolute;
+				top: 4.3rem;
+				z-index: 2;
+				width: 2.5rem;
+				height: 2.5rem;
+				border-bottom: 0;
+				border-radius: 100%;
+				overflow: hidden;
+				white-space: nowrap;
+				text-indent: -9999px;
+				background-position: center;
+				background-repeat: no-repeat;
+				background-size: 20px 20px;
+
+				&.prev {
+					left: 0;
+					background-image: svg-url('<svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 20 20"><polyline points="12,3 5,10 12,17" fill="none" stroke="#{_palette(border)}" stroke-width="1" /></svg>');
+				}
+
+				&.next {
+					right: 0;
+					background-image: svg-url('<svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 20 20"><polyline points="8,3 15,10 8,17" fill="none" stroke="#{_palette(border)}" stroke-width="1" /></svg>');
+				}
+
+				&:hover,
+				&:focus {
+					background-color: _palette(border-bg);
+					outline: none;
+				}
+
+				&:active {
+					background-color: _palette(border-bg-alt);
+				}
+			}
+
+		@include breakpoint('<=medium') {
+			.gallery-grid {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+			}
+		}
+
+		@include breakpoint('<=small') {
+			.gallery-grid {
+				gap: 1.5rem 1rem;
+			}
+
+			/* Arrows move onto the edges of the hero photo (gutters are too narrow on phones). */
+
+			.project-stage {
+				position: relative;
+			}
+
+			.project-nav {
+				top: 50%;
+				width: 3rem;
+				height: 3rem;
+				margin-top: -1.5rem;
+				background-color: transparentize(_palette(bg), 0.35);
+
+				&.prev {
+					left: 0.5rem;
+				}
+
+				&.next {
+					right: 0.5rem;
+				}
+			}
+
+			.project-thumbs button {
+				width: 3.25rem;
+				height: 3.25rem;
+			}
+		}
+
+		@include breakpoint('<=xsmall') {
+			.gallery-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 1.25rem 0.75rem;
+			}
+
+			.gallery-caption {
+				font-size: 0.7rem;
+				letter-spacing: 0.05rem;
+			}
+		}
+
+	}
