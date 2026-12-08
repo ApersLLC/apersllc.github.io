@@ -66,7 +66,7 @@
 			}
 
 	// Projects.
-	// Builds the gallery, hero/thumbnails, date line and previous/next links for every
+	// Builds the gallery, hero/thumbnails, project details and previous/next links for every
 	// <article class="project"> from its data-date, so projects always sort by date.
 		var $projects = $main_articles.filter('.project'),
 			projectList = [],
@@ -179,7 +179,11 @@
 					photos = $article.data('photos'),
 					title = $.trim($article.children('h2').first().text()),
 					dateAttr = $article.attr('data-date'),
-					details = [dateLabel(dateAttr), $.trim($article.attr('data-medium') || '')].filter(Boolean).join(' \u00B7 '),
+					details = [
+						// Temporarily hidden in project modals; data-date is still used for sorting.
+						// dateLabel(dateAttr),
+						$.trim($article.attr('data-medium') || '')
+					].filter(Boolean).join(' \u00B7 '),
 					$hero = $('<div class="project-hero"></div>'),
 					$stage = $('<div class="project-stage"></div>'),
 					$thumbs;
