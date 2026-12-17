@@ -85,7 +85,7 @@
 						<!-- Intro -->
 							<article id="intro">
 								<h2 class="major">Intro</h2>
-								<span class="image main"><img src="images/Work/2025.04.15/2025.04.15_1.jpg" alt="Steel deck railing on a modern cabin" /></span>
+								<span class="image main"><img data-src="images/Work/2025.04.15/2025.04.15_1.jpg" alt="Steel deck railing on a modern cabin" decoding="async" /></span>
 								<p>Welcome to Aper's LLC. Andy Aper is a certified welder and custom fabricator based in Cle Elum, Washington, building and repairing metalwork for homes, businesses and rigs throughout the Upper County area.</p>
 								<p>From handrails and gates to fire pits, fireplace surrounds and one-of-a-kind custom pieces, every job is built to fit and built to last. Browse the <a href="#work">project gallery</a> to see some recent work, or <a href="#contact">get in touch</a> to talk about yours.</p>
 							</article>
@@ -109,8 +109,11 @@
 							4. Optional: add data-medium="Steel and cedar" to show the medium in the project modal.
 							5. Change the <h2> to the project name, list the photos (the FIRST photo is the
 							   hero shot and gallery thumbnail), and edit the description paragraphs.
+							6. After adding new photos, run "pwsh tools\make-thumbs.ps1" to create their small
+							   thumbnail copies (images/Work/<date>/thumbs/). The gallery loads those, and the
+							   full-size photos only load when a project is opened.
 						-->
-
+ 
 						<!-- Projects -->
 <article id="project-2026-11-17" class="wide project" data-date="2026-11-17">
 	<h2 class="major">Industrial Mesh Wall Clock</h2>

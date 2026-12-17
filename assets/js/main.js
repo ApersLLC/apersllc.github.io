@@ -124,7 +124,8 @@
 						.one('load.swap error.swap', function() {
 							$img.removeClass('is-loading');
 						})
-						.attr({ src: photos[i].src, alt: photos[i].alt });
+						.attr({ src: photos[i].src, alt: photos[i].alt })
+						.parent().attr('href', photos[i].src);
 
 				};
 
@@ -137,6 +138,53 @@
 
 			};
 
+		// Small copy of a photo: images/Work/<date>/<name>.jpg -> images/Work/<date>/thumbs/<name>.jpg
+		// (created by tools/make-thumbs.ps1). Falls back to the full photo if the thumbnail is missing.
+			var thumbPath = function(src) {
+				return src.replace(/([^\/]+)$/, 'thumbs/$1');
+			};
+
+			var thumbImg = function(photo, lazy) {
+				var $img = $('<img />')
+					.one('error', function() {
+						$(this).attr('src', photo.src);
+					})
+					.attr({ alt: '', decoding: 'async' });
+
+				// "loading" must be set before "src", or the browser starts fetching right away.
+				if (lazy)
+					$img.attr({ loading: 'lazy', src: photo.thumb });
+				else
+					$img.attr('data-src', photo.thumb);
+
+				return $img;
+			};
+
+		// Loads a project's images the first time it is opened: the full-size hero photo and the
+		// small strip thumbnails. Also fills in any <img data-src> (e.g. the intro photo).
+			var loadHero = function($article) {
+
+				var photos = $article.data('photos'),
+					$img = $article.find('.project-hero img'),
+					i = $article.data('current') || 0;
+
+				$article.find('img[data-src]').each(function() {
+					$(this).attr('src', $(this).attr('data-src')).removeAttr('data-src');
+				});
+
+				if (!photos || !photos[i] || $img.attr('src'))
+					return;
+
+				$img
+					.addClass('is-loading')
+					.one('load error', function() {
+						$img.removeClass('is-loading');
+					})
+					.attr({ src: photos[i].src, alt: photos[i].alt })
+					.parent().attr('href', photos[i].src);
+
+			};
+
 		// Collect projects that have at least one photo, newest first (same date = page order).
 			$projects.each(function(index) {
 
@@ -144,7 +192,8 @@
 					photos = [];
 
 				$article.find('.project-photos img').each(function() {
-					photos.push({ src: $(this).attr('src'), alt: $(this).attr('alt') || '' });
+					var src = $(this).attr('src');
+					photos.push({ src: src, thumb: thumbPath(src), alt: $(this).attr('alt') || '' });
 				});
 
 				if (!this.id || photos.length == 0) {
@@ -200,14 +249,17 @@
 								.attr('href', '#' + project.id)
 								.append(
 									$('<span class="gallery-thumb"></span>')
-										.append($('<img />').attr({ src: photos[0].src, alt: '', loading: 'lazy', decoding: 'async' })),
+										.append(thumbImg(photos[0], true)),
 									$('<span class="gallery-caption"></span>').text(title)
 								)
 						)
 						.appendTo($grid);
 
-				// Hero + previous/next.
-					$hero.append($('<img />').attr({ src: photos[0].src, alt: photos[0].alt }));
+				// Hero + previous/next. The full-size photo is loaded by loadHero() when the project opens.
+					$hero.append(
+						$('<a target="_blank" rel="noopener" title="Open full-size photo in a new tab"></a>')
+							.append($('<img />').attr('alt', photos[0].alt))
+					);
 					$stage.append($hero);
 
 					if (projectList.length > 1) {
@@ -236,7 +288,7 @@
 										.on('click', function() {
 											showPhoto($article, n);
 										})
-										.append($('<img />').attr({ src: photo.src, alt: '', loading: 'lazy', decoding: 'async' }))
+										.append(thumbImg(photo, false))
 								)
 								.appendTo($thumbs);
 						});
@@ -291,6 +343,9 @@
 				// No such article? Bail.
 					if ($article.length == 0)
 						return;
+
+				// Start loading the project's full-size photo (no-op for non-project articles).
+						loadHero($article);
 
 				// Handle lock.
 
